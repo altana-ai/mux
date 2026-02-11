@@ -8,6 +8,7 @@ import { ToggleGroup, type ToggleOption } from "../ToggleGroup";
 import { useTelemetry } from "@/browser/hooks/useTelemetry";
 import { computeTimingPercentages } from "@/browser/utils/timingPercentages";
 import { calculateAverageTPS } from "@/browser/utils/messages/StreamingTPSCalculator";
+import { formatDuration } from "@/common/utils/formatDuration";
 
 // Colors for timing components (matching TOKEN_COMPONENT_COLORS style)
 const TIMING_COLORS = {
@@ -15,15 +16,6 @@ const TIMING_COLORS = {
   model: "#3b82f6", // blue - model inference
   tools: "#10b981", // green - tool execution
 } as const;
-
-function formatDuration(ms: number): string {
-  if (ms < 1000) return `${Math.round(ms)}ms`;
-  if (ms < 10000) return `${(ms / 1000).toFixed(1)}s`;
-  if (ms < 60000) return `${Math.round(ms / 1000)}s`;
-  const mins = Math.floor(ms / 60000);
-  const secs = Math.round((ms % 60000) / 1000);
-  return `${mins}m ${secs}s`;
-}
 
 function formatTokens(tokens: number): string {
   if (tokens < 1000) return String(tokens);
